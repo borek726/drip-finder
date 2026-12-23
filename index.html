@@ -101,6 +101,20 @@ ODKRYJ PRODUKTY →
 <select id="brandFilter" onchange="renderProducts()">
 <option value="all">Wszystkie marki</option>
 </select>
+ <select id="sizeFilter" onchange="renderProducts()">
+<option value="all">Wszystkie rozmiary</option>
+<option value="S">S</option>
+<option value="M">M</option>
+<option value="L">L</option>
+<option value="XL">XL</option>
+<option value="XXL">XXL</option>
+<option value="40">40</option>
+<option value="41">41</option>
+<option value="42">42</option>
+<option value="43">43</option>
+<option value="44">44</option>
+<option value="45">45</option>
+</select>
  
 <select id="sort" onchange="renderProducts()">
 <option value="default">Sortowanie: polecane</option>
@@ -133,6 +147,7 @@ const products = [
 name:"Nike Tech Fleece Jogger",
 brand:"Nike",
 category:"Spodnie",
+ sizes:["S","M","L","XL","XXL"],
 price:429.99,
 image:"https://i1.adis.ws/i/jpl/jd_720252_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
 url:"https://jdsports.pl/meskie/ubrania/spodnie/nike-spodnie-tech-fleece-jogger-czarny-hv0959-010"
@@ -523,7 +538,9 @@ const matchesPrice=p.price<=Number(document.getElementById("maxPrice").value);
 const matchesFavorite=!showFavorites || favorites.includes(p.name);
 const selectedBrand=document.getElementById("brandFilter").value;
 const matchesBrand=selectedBrand==="all" || p.brand===selectedBrand;
-return matchesCategory && matchesSearch && matchesPrice && matchesFavorite && matchesBrand;
+const selectedSize=document.getElementById("sizeFilter").value;
+const matchesSize=selectedSize==="all" || (p.sizes && p.sizes.includes(selectedSize));
+return matchesCategory && matchesSearch && matchesPrice && matchesFavorite && matchesBrand && matchesSize;
 });
 
 if(sort==="low") filtered.sort((a,b)=>a.price-b.price);
