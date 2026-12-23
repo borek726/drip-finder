@@ -129,6 +129,7 @@ ODKRYJ PRODUKTY →
  
 <select id="sort" onchange="renderProducts()">
 <option value="default">Sortowanie: polecane</option>
+ <option value="discount">Największa promocja</option>
 <option value="low">Cena: od najniższej</option>
 <option value="high">Cena: od najwyższej</option>
 </select>
@@ -588,6 +589,11 @@ return matchesCategory && matchesSearch && matchesPrice && matchesFavorite && ma
 
 if(sort==="low") filtered.sort((a,b)=>a.price-b.price);
 if(sort==="high") filtered.sort((a,b)=>b.price-a.price);
+ if(sort==="discount") filtered.sort((a,b)=>{
+const discountA=a.oldPrice && a.oldPrice>a.price ? (a.oldPrice-a.price)/a.oldPrice : 0;
+const discountB=b.oldPrice && b.oldPrice>b.price ? (b.oldPrice-b.price)/b.oldPrice : 0;
+return discountB-discountA;
+});
 
 const grid=document.getElementById("productGrid");
 const brandFilter=document.getElementById("brandFilter");
@@ -622,7 +628,13 @@ style="background:none;border:0;color:white;font-size:20px;cursor:pointer">
 ${favorites.includes(p.name)?"❤️":"♡"}
 </button>
 <h3>${p.name}</h3>
-<div class="price">${p.price.toFixed(2).replace(".",",")} zł</div>
+<div class="price">
+${p.oldPrice && p.oldPrice>p.price
+? `<span style="text-decoration:line-through;color:#888;font-size:14px">${p.oldPrice.toFixed(2).replace(".",",")} zł</span>
+<strong style="color:#b4ff39">${p.price.toFixed(2).replace(".",",")} zł</strong>
+<span style="color:#b4ff39;font-size:13px">-${Math.round((1-p.price/p.oldPrice)*100)}%</span>`
+: `${p.price.toFixed(2).replace(".",",")} zł`}
+</div>
 <div class="store">Sprawdź produkt w sklepie</div>
 <a class="buy" href="${p.url}" target="_blank"
 rel="noopener noreferrer">ZOBACZ PRODUKT →</a>
