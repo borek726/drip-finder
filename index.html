@@ -100,16 +100,6 @@ ODKRYJ PRODUKTY →
 <input id="search" type="search" placeholder="Szukaj produktu, marki..." oninput="renderProducts()">
 <select id="brandFilter" onchange="renderProducts()">
 <option value="all">Wszystkie marki</option>
-<option value="Nike">Nike</option>
-<option value="Adidas">Adidas</option>
-<option value="Jordan">Jordan</option>
-<option value="New Balance">New Balance</option>
-<option value="Puma">Puma</option>
-<option value="Reebok">Reebok</option>
-<option value="Vans">Vans</option>
-<option value="Converse">Converse</option>
-<option value="STWD">STWD</option>
-<option value="H&M">H&M</option>
 </select>
  
 <select id="sort" onchange="renderProducts()">
@@ -540,7 +530,22 @@ if(sort==="low") filtered.sort((a,b)=>a.price-b.price);
 if(sort==="high") filtered.sort((a,b)=>b.price-a.price);
 
 const grid=document.getElementById("productGrid");
+const brandFilter=document.getElementById("brandFilter");
+const currentBrand=brandFilter.value;
 
+const brands=[...new Set(products.map(p=>p.brand))].sort();
+
+brandFilter.innerHTML='<option value="all">Wszystkie marki</option>';
+
+brands.forEach(brand=>{
+const option=document.createElement("option");
+option.value=brand;
+option.textContent=brand;
+brandFilter.appendChild(option);
+});
+
+brandFilter.value=brands.includes(currentBrand)?currentBrand:"all";
+ 
 if(filtered.length===0){
 grid.innerHTML="<p>Nie znaleziono produktów. Spróbuj innej frazy.</p>";
 return;
