@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DRIP FINDER | Sneakers & Streetwear</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#090909;color:white;font-family:Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+.top{text-align:center;background:white;color:black;padding:10px;font-size:11px;font-weight:bold;letter-spacing:2px}
+header{padding:24px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292929;flex-wrap:wrap;gap:20px}
+.logo{font-size:27px;font-weight:1000;letter-spacing:-1px}
+.logo span{color:#999}
+nav{display:flex;gap:23px;flex-wrap:wrap}
+nav a{font-size:12px;font-weight:bold;text-transform:uppercase}
+nav a:hover{color:#aaa}
+.hero{margin:30px auto;max-width:1250px;min-height:410px;padding:70px 7%;background:linear-gradient(110deg,#111,#252525);display:flex;flex-direction:column;justify-content:center}
+.hero small{letter-spacing:4px;color:#aaa;font-weight:bold}
+.hero h1{font-size:clamp(48px,9vw,100px);line-height:.95;letter-spacing:-5px;margin:25px 0}
+.hero p{color:#bbb;max-width:450px;line-height:1.7}
+.btn{display:inline-block;background:white;color:black;padding:16px 25px;font-size:12px;font-weight:bold;margin-top:25px;width:max-content}
+section{max-width:1250px;margin:75px auto;padding:0 6%}
+.heading{font-size:29px;margin-bottom:25px;letter-spacing:-1px}
+.categories,.products{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.category{background:#171717;border:1px solid #292929;padding:35px 25px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between}
+.category h3{font-size:23px}
+.category p{color:#999;font-size:12px;margin-top:15px}
+.product{background:#171717;border:1px solid #292929}
+.product-img{height:220px;background:linear-gradient(140deg,#292929,#111);display:flex;justify-content:center;align-items:center;font-size:75px}
+.product-info{padding:20px}
+.product-info small{color:#999;letter-spacing:2px}
+.product-info h3{margin:12px 0}
+.product-info p{color:#aaa;font-size:13px;line-height:1.5}
+.banner{background:#eee;color:#111;padding:45px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.banner p{color:#555;margin-top:10px}
+.banner .btn{background:#111;color:white}
+footer{border-top:1px solid #292929;text-align:center;padding:40px 20px;color:#888;font-size:12px;line-height:2}
+@media(max-width:700px){header{flex-direction:column;align-items:flex-start}nav{gap:15px}.hero{min-height:350px;padding:45px 7%}.hero h1{letter-spacing:-3px}.categories,.products{grid-template-columns:1fr}.product-img{height:190px}}
+</style>
+</head>
+<body>
+<div class="top">SNEAKERS • STREETWEAR • ACCESSORIES</div>
+<header>
+<a href="#" class="logo">DRIP<span>FINDER.</span></a>
+<nav>
+<a href="#sneakers">Sneakersy</a>
+<a href="#ubrania">Ubrania</a>
+<a href="#dodatki">Dodatki</a>
+<a href="#okazje">Okazje</a>
+<a href="#poradniki">Poradniki</a>
+</nav>
+</header>
+<div class="hero">
+<small>YOUR STYLE. YOUR RULES.</small>
+<h1>FIND YOUR<br>NEXT FIT.</h1>
+<p>Odkrywaj sneakersy, ubrania i dodatki streetwear. Znajduj inspiracje, poznawaj nowe marki i wypatruj najlepszych okazji zakupowych.</p>
+<a class="btn" href="#kategorie">ODKRYWAJ TERAZ →</a>
+</div>
+<section id="kategorie">
+<h2 class="heading">ODKRYWAJ KATEGORIE</h2>
+<div class="categories">
+<a class="category" id="sneakers" href="#produkty"><h3>SNEAKERSY</h3><p>Buty, które robią różnicę →</p></a>
+<a class="category" id="ubrania" href="#produkty"><h3>UBRANIA</h3><p>Streetwear na co dzień →</p></a>
+<a class="category" id="dodatki" href="#produkty"><h3>DODATKI</h3><p>Detale do Twojego stylu →</p></a>
+</div>
+</section>
+<section id="produkty">
+<h2 class="heading">POPULARNE WYBORY</h2>
+<div class="products">
+<div class="product"><div class="product-img">👟</div><div class="product-info"><small>SNEAKERS</small><h3>Klasyczne sneakersy</h3><p>Uniwersalne buty do codziennych stylizacji.</p></div></div>
+<div class="product"><div class="product-img">🧥</div><div class="product-info"><small>STREETWEAR</small><h3>Oversize hoodie</h3><p>Luźny krój i minimalistyczny wygląd.</p></div></div>
+<div class="product"><div class="product-img">🧢</div><div class="product-info"><small>ACCESSORIES</small><h3>Streetwear dodatki</h3><p>Detale, które dopełniają cały outfit.</p></div></div>
+</div>
+</section>
+<section id="okazje">
+<div class="banner">
+<div><h2>ŁAP DOBRE OKAZJE.</h2><p>Odkrywaj ciekawe produkty i promocje ze świata streetwearu.</p></div>
+<a class="btn" href="#poradniki">ODKRYWAJ →</a>
+</div>
+</section>
+<section id="poradniki">
+<h2 class="heading">STREETWEAR GUIDE</h2>
+<div class="categories">
+<div class="category"><h3>JAK DOBRAĆ SNEAKERSY?</h3><p>Wskazówki przed zakupem.</p></div>
+<div class="category"><h3>BUDOWANIE GARDEROBY</h3><p>Podstawy dobrego stylu.</p></div>
+<div class="category"><h3>NA CO POLOWAĆ?</h3><p>Jak szukać ciekawych okazji.</p></div>
+</div>
+</section>
+<footer>
+<strong>DRIP FINDER</strong><br>
+Niezależny portal o sneakersach, ubraniach i dodatkach streetwear.<br>
+Strona nie jest oficjalnym sklepem ani partnerem prezentowanych marek.
+</footer>
+</body>
+</html>
