@@ -98,7 +98,20 @@ ODKRYJ PRODUKTY →
 
 <div class="controls">
 <input id="search" type="search" placeholder="Szukaj produktu, marki..." oninput="renderProducts()">
-
+<select id="brandFilter" onchange="renderProducts()">
+<option value="all">Wszystkie marki</option>
+<option value="Nike">Nike</option>
+<option value="Adidas">Adidas</option>
+<option value="Jordan">Jordan</option>
+<option value="New Balance">New Balance</option>
+<option value="Puma">Puma</option>
+<option value="Reebok">Reebok</option>
+<option value="Vans">Vans</option>
+<option value="Converse">Converse</option>
+<option value="STWD">STWD</option>
+<option value="H&M">H&M</option>
+</select>
+ 
 <select id="sort" onchange="renderProducts()">
 <option value="default">Sortowanie: polecane</option>
 <option value="low">Cena: od najniższej</option>
@@ -518,7 +531,9 @@ const matchesSearch=(p.name+" "+p.brand+" "+p.category)
 .toLowerCase().includes(search);
 const matchesPrice=p.price<=Number(document.getElementById("maxPrice").value);
 const matchesFavorite=!showFavorites || favorites.includes(p.name);
-return matchesCategory && matchesSearch && matchesPrice && matchesFavorite;
+const selectedBrand=document.getElementById("brandFilter").value;
+const matchesBrand=selectedBrand==="all" || p.brand===selectedBrand;
+return matchesCategory && matchesSearch && matchesPrice && matchesFavorite && matchesBrand;
 });
 
 if(sort==="low") filtered.sort((a,b)=>a.price-b.price);
