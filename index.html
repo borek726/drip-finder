@@ -4,172 +4,209 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DRIP FINDER — Sneakers & Streetwear</title>
+<title>DRIP FINDER | Streetwear & Sneakers</title>
+<meta name="description" content="DRIP FINDER - odkrywaj sneakersy, ubrania i dodatki streetwear. Znajdź swój styl.">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#090909;color:#fff;font-family:Arial,sans-serif}
-header{padding:22px 6%;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;border-bottom:1px solid #292929}
-.logo{font-size:27px;font-weight:900;letter-spacing:2px}
-.logo span{color:#888}
-nav{display:flex;gap:18px;flex-wrap:wrap}
-nav a{color:#ddd;text-decoration:none;font-size:12px;font-weight:bold}
-nav a:hover{color:#888}
-.hero{padding:75px 7%;background:linear-gradient(110deg,#111,#292929)}
-.hero small{color:#aaa;letter-spacing:4px}
-.hero h1{font-size:clamp(42px,8vw,82px);margin:18px 0;font-weight:900;line-height:1}
-.hero h1 span{color:#888}
-.hero p{color:#aaa;line-height:1.7}
-.section{padding:50px 7%}
-.section h2{font-size:27px;margin-bottom:12px}
-.sub{color:#888;font-size:13px;line-height:1.6;margin-bottom:24px}
-.search{width:100%;padding:16px;background:#171717;border:1px solid #444;color:white;border-radius:5px;margin-bottom:25px;font-size:15px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:17px}
-.card{background:#151515;border:1px solid #303030;border-radius:7px;overflow:hidden;transition:.2s}
-.card:hover{transform:translateY(-4px);border-color:#777}
-.photo{height:185px;background:linear-gradient(145deg,#292929,#101010);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px}
-.shoe{font-size:65px}
-.photo strong{font-size:12px;letter-spacing:3px;color:#aaa}
-.info{padding:17px}
-.brand{font-size:10px;color:#999;letter-spacing:2px}
-.info h3{font-size:17px;margin:9px 0}
-.price{font-size:13px;color:#aaa;margin:12px 0 17px}
-.btn{display:block;text-align:center;padding:13px;background:#fff;color:#000;text-decoration:none;font-size:12px;font-weight:bold;border-radius:3px}
-.btn:hover{background:#ccc}
-.empty{display:none;color:#aaa;padding:25px;text-align:center}
-.notice{margin:0 7% 45px;padding:22px;background:#171717;border:1px solid #333;color:#aaa;font-size:12px;line-height:1.8}
-footer{padding:30px 7%;border-top:1px solid #292929;color:#777;font-size:12px;line-height:2}
-@media(max-width:600px){
-header{padding:20px 5%}
-nav{gap:12px}
-.hero{padding:55px 6%}
-.section{padding:35px 6%}
-.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.photo{height:130px}
-.shoe{font-size:48px}
-.info{padding:12px}
-.info h3{font-size:14px}
-}
+a{color:inherit;text-decoration:none}
+header{height:75px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #252525;background:#090909;position:sticky;top:0;z-index:10}
+.logo{font-size:25px;font-weight:1000;letter-spacing:2px}
+.logo span{color:#aaa}
+nav{display:flex;gap:25px;font-size:13px;font-weight:bold}
+nav a:hover{color:#aaa}
+.hero{padding:90px 7%;min-height:390px;background:linear-gradient(90deg,#090909 5%,rgba(0,0,0,.7) 55%,rgba(0,0,0,.25)),url('https://images.unsplash.com/photo-1620259570543-31964aa22586?auto=format&fit=crop&w=1600&q=85') center/cover}
+.hero small{letter-spacing:4px;color:#bbb}
+.hero h1{font-size:clamp(43px,8vw,82px);font-weight:1000;line-height:.98;margin:22px 0}
+.hero p{color:#ccc;max-width:440px;line-height:1.6}
+.btn{display:inline-block;background:white;color:black;padding:15px 25px;margin-top:25px;font-weight:bold;font-size:12px;letter-spacing:1px}
+.btn:hover{background:#bbb}
+.section{padding:55px 7%}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:25px}
+.section h2{font-size:30px;font-weight:900}
+.muted{color:#888;font-size:13px;margin-top:7px}
+.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.cat{background:#171717;padding:20px 10px;text-align:center;border:1px solid #292929;cursor:pointer;font-size:12px;font-weight:bold}
+.cat:hover,.cat.active{background:white;color:black}
+.searchbar{display:flex;gap:10px;margin:20px 0 25px}
+.searchbar input{background:#171717;border:1px solid #333;color:white;padding:15px;width:100%;outline:none}
+.searchbar input:focus{border-color:white}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:#151515;border:1px solid #242424;overflow:hidden;transition:.2s}
+.card:hover{transform:translateY(-5px);border-color:#666}
+.card img{width:100%;height:230px;object-fit:cover;display:block;background:#222}
+.info{padding:16px}
+.tag{font-size:10px;color:#aaa;letter-spacing:1px;text-transform:uppercase}
+.info h3{font-size:16px;margin:9px 0}
+.info p{font-size:12px;color:#999;line-height:1.5}
+.card a{display:block;margin-top:15px;border:1px solid #555;padding:12px;text-align:center;font-size:11px;font-weight:bold}
+.card a:hover{background:white;color:black}
+.banner{margin:0 7%;padding:45px;background:#171717;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.banner h2{font-size:30px}
+.banner p{color:#aaa;font-size:13px;margin-top:10px}
+footer{padding:40px 7%;margin-top:60px;border-top:1px solid #292929;color:#888;font-size:12px;line-height:1.8}
+footer strong{color:white;font-size:19px}
+@media(max-width:850px){.products{grid-template-columns:repeat(2,1fr)}.categories{grid-template-columns:repeat(3,1fr)}nav{gap:12px;font-size:11px}}
+@media(max-width:520px){header{padding:0 4%;height:65px}.logo{font-size:19px}nav{gap:9px;font-size:10px}.hero{padding:75px 6%;min-height:360px}.section{padding:40px 5%}.products{gap:10px}.card img{height:160px}.info{padding:11px}.info h3{font-size:14px}.banner{margin:0 5%;padding:25px;display:block}.banner h2{font-size:24px}}
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">DRIP<span>FINDER.</span></div>
+<a class="logo" href="#">DRIP<span>FINDER.</span></a>
 <nav>
-<a href="#katalog">SNEAKERSY</a>
-<a href="#marki">MARKI</a>
-<a href="#info">O NAS</a>
+<a href="#produkty">PRODUKTY</a>
+<a href="#kategorie">KATEGORIE</a>
+<a href="#onas">O NAS</a>
 </nav>
 </header>
 
 <section class="hero">
-<small>DRIP FINDER SELECTS</small>
-<h1>FIND YOUR<br><span>NEXT FIT.</span></h1>
-<p>Odkrywaj sneakersy, streetwear i dodatki.<br>Znajdź swój styl w jednym miejscu.</p>
+<small>STREETWEAR • SNEAKERS • STYLE</small>
+<h1>FIND YOUR<br>NEXT FIT.</h1>
+<p>Odkrywaj sneakersy, ubrania i dodatki. Znajdź produkty, które pasują do Twojego stylu.</p>
+<a class="btn" href="#produkty">ODKRYJ PRODUKTY →</a>
 </section>
 
-<section class="section" id="katalog">
-<h2>WYBIERZ SWOJE SNEAKERSY</h2>
-<p class="sub">Wyselekcjonowane modele popularnych marek.</p>
-
-<input class="search" id="search" type="search"
-placeholder="Szukaj marki lub modelu..."
-oninput="filterProducts()">
-
-<div class="grid" id="products">
-
-<div class="card">
-<div class="photo"><div class="shoe">👟</div><strong>NIKE</strong></div>
-<div class="info">
-<div class="brand">NIKE</div>
-<h3>P-6000</h3>
-<div class="price">Sprawdź aktualną cenę w sklepie</div>
-<a class="btn" href="https://www.nike.com/pl/t/buty-nike-p-6000-CVTvTry5/CD6404-028" target="_blank" rel="noopener">ZOBACZ MODEL</a>
+<section class="section" id="kategorie">
+<div class="section-head">
+<div>
+<h2>KATEGORIE</h2>
+<p class="muted">Wybierz, czego szukasz.</p>
 </div>
 </div>
-
-<div class="card">
-<div class="photo"><div class="shoe">👟</div><strong>ADIDAS ORIGINALS</strong></div>
-<div class="info">
-<div class="brand">ADIDAS</div>
-<h3>Campus 00s</h3>
-<div class="price">Sprawdź aktualną cenę w sklepie</div>
-<a class="btn" href="https://www.footlocker.pl/en/product/model/adidas-campus-00s/159087.html" target="_blank" rel="noopener">ZOBACZ MODEL</a>
+<div class="categories">
+<div class="cat active" data-filter="all">WSZYSTKO</div>
+<div class="cat" data-filter="sneakers">SNEAKERSY</div>
+<div class="cat" data-filter="hoodies">BLUZY</div>
+<div class="cat" data-filter="shirts">KOSZULKI</div>
+<div class="cat" data-filter="pants">SPODNIE</div>
+<div class="cat" data-filter="accessories">DODATKI</div>
 </div>
-</div>
-
-<div class="card">
-<div class="photo"><div class="shoe">👟</div><strong>NEW BALANCE</strong></div>
-<div class="info">
-<div class="brand">NEW BALANCE</div>
-<h3>9060</h3>
-<div class="price">Sprawdź aktualną cenę w sklepie</div>
-<a class="btn" href="https://newbalance.pl/buty_unisex_new_balance_u9060blk_czarne" target="_blank" rel="noopener">ZOBACZ MODEL</a>
-</div>
-</div>
-
-<div class="card">
-<div class="photo"><div class="shoe">👟</div><strong>JORDAN</strong></div>
-<div class="info">
-<div class="brand">JORDAN</div>
-<h3>Air Jordan 1 Mid</h3>
-<div class="price">Sprawdź aktualną cenę w sklepie</div>
-<a class="btn" href="https://www.footlocker.pl/en/product/~/314110086304.html" target="_blank" rel="noopener">ZOBACZ MODEL</a>
-</div>
-</div>
-
-<div class="card">
-<div class="photo"><div class="shoe">👟</div><strong>PUMA</strong></div>
-<div class="info">
-<div class="brand">PUMA</div>
-<h3>Speedcat OG</h3>
-<div class="price">Sprawdź aktualną cenę w sklepie</div>
-<a class="btn" href="https://eu.puma.com/pl/pl/pd/sneakersy-unisex-speedcat-og/398846" target="_blank" rel="noopener">ZOBACZ MODEL</a>
-</div>
-</div>
-
-<div class="card">
-<div class="photo"><div class="shoe">👟</div><strong>ASICS</strong></div>
-<div class="info">
-<div class="brand">ASICS</div>
-<h3>GEL-1130</h3>
-<div class="price">Sprawdź aktualną cenę w sklepie</div>
-<a class="btn" href="https://www.asics.com/pl/pl-pl/gel-1130/p/1201B020-100.html" target="_blank" rel="noopener">ZOBACZ MODEL</a>
-</div>
-</div>
-
-</div>
-<p class="empty" id="empty">Nie znaleziono produktów.</p>
 </section>
 
-<section class="section" id="marki">
-<h2>NASZE MARKI</h2>
-<p class="sub">NIKE · ADIDAS · NEW BALANCE · JORDAN · PUMA · ASICS</p>
-</section>
-
-<div class="notice" id="info">
-<strong>O DRIP FINDER</strong><br>
-DRIP FINDER jest niezależnym portalem zakupowym i nie jest oficjalnie powiązany z wymienionymi markami. Nazwy i znaki towarowe należą do ich właścicieli. Ceny oraz dostępność należy sprawdzić bezpośrednio w sklepie.
+<section class="section" id="produkty">
+<div class="section-head">
+<div>
+<h2>ODKRYJ PRODUKTY</h2>
+<p class="muted">Wybrane modele i inspiracje streetwearowe.</p>
+</div>
 </div>
 
-<footer>
-<div class="logo">DRIP<span>FINDER.</span></div>
-<p>SNEAKERS · STREETWEAR · STYLE</p>
+<div class="searchbar">
+<input id="search" type="search" placeholder="Szukaj np. Nike, bluza, sneakersy...">
+</div>
+
+<div class="products" id="products">
+
+<article class="card" data-category="sneakers" data-name="nike p-6000 sneakersy">
+<img src="https://images.unsplash.com/photo-1615791966446-c61de437fc66?auto=format&fit=crop&w=700&q=80" alt="Sneakersy">
+<div class="info"><span class="tag">NIKE • SNEAKERSY</span><h3>Nike P-6000</h3><p>Sportowy styl i wygodna sylwetka.</p><a href="https://www.nike.com/pl/t/buty-nike-p-6000-CVTvTry5/CD6404-028" target="_blank">ZOBACZ MODEL ↗</a></div>
+</article>
+
+<article class="card" data-category="sneakers" data-name="adidas campus 00s sneakersy">
+<img src="https://images.unsplash.com/photo-1553835584-c3eab150319e?auto=format&fit=crop&w=700&q=80" alt="Białe sneakersy">
+<div class="info"><span class="tag">ADIDAS • SNEAKERSY</span><h3>Adidas Campus 00s</h3><p>Klasyczny model w streetwearowym stylu.</p><a href="https://www.adidas.pl/" target="_blank">ZOBACZ W ADIDAS ↗</a></div>
+</article>
+
+<article class="card" data-category="sneakers" data-name="new balance 9060">
+<img src="https://images.unsplash.com/photo-1615615228002-890bb61cac6e?auto=format&fit=crop&w=700&q=80" alt="Buty sportowe">
+<div class="info"><span class="tag">NEW BALANCE • SNEAKERSY</span><h3>New Balance 9060</h3><p>Masywna sylwetka i nowoczesny design.</p><a href="https://newbalance.pl/buty_unisex_new_balance_u9060blk_czarne" target="_blank">ZOBACZ MODEL ↗</a></div>
+</article>
+
+<article class="card" data-category="sneakers" data-name="jordan air jordan 1 mid">
+<img src="https://images.unsplash.com/photo-1586897414837-468be47328c4?auto=format&fit=crop&w=700&q=80" alt="Sneakersy wysokie">
+<div class="info"><span class="tag">JORDAN • SNEAKERSY</span><h3>Air Jordan 1 Mid</h3><p>Ikona koszykarskiego streetwearu.</p><a href="https://www.nike.com/pl/jordan" target="_blank">ZOBACZ JORDAN ↗</a></div>
+</article>
+
+<article class="card" data-category="sneakers" data-name="puma speedcat">
+<img src="https://images.unsplash.com/photo-1620259570543-31964aa22586?auto=format&fit=crop&w=700&q=80" alt="Sneakersy">
+<div class="info"><span class="tag">PUMA • SNEAKERSY</span><h3>Puma Speedcat OG</h3><p>Smukły model inspirowany motorsportem.</p><a href="https://eu.puma.com/pl/pl/" target="_blank">ZOBACZ PUMA ↗</a></div>
+</article>
+
+<article class="card" data-category="sneakers" data-name="asics gel 1130">
+<img src="https://images.unsplash.com/photo-1615791966446-c61de437fc66?auto=format&fit=crop&w=700&q=80" alt="Buty sportowe">
+<div class="info"><span class="tag">ASICS • SNEAKERSY</span><h3>ASICS GEL-1130</h3><p>Retro running w miejskim wydaniu.</p><a href="https://www.asics.com/pl/pl-pl/" target="_blank">ZOBACZ ASICS ↗</a></div>
+</article>
+
+<article class="card" data-category="hoodies" data-name="czarna bluza hoodie streetwear">
+<img src="https://images.unsplash.com/photo-1586897414837-468be47328c4?auto=format&fit=crop&w=700&q=80" alt="Styl streetwear">
+<div class="info"><span class="tag">BLUZY • STREETWEAR</span><h3>Czarne hoodie</h3><p>Klasyczna bluza do codziennych outfitów.</p><a href="https://www.nike.com/pl/" target="_blank">SZUKAJ W NIKE ↗</a></div>
+</article>
+
+<article class="card" data-category="hoodies" data-name="bluza oversize szara">
+<img src="https://images.unsplash.com/photo-1620259570543-31964aa22586?auto=format&fit=crop&w=700&q=80" alt="Ubrania streetwear">
+<div class="info"><span class="tag">BLUZY • OVERSIZE</span><h3>Szara bluza oversize</h3><p>Luźny krój i minimalistyczny wygląd.</p><a href="https://www.adidas.pl/" target="_blank">SZUKAJ W ADIDAS ↗</a></div>
+</article>
+
+<article class="card" data-category="shirts" data-name="koszulka t shirt basic">
+<img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80" alt="Koszulka">
+<div class="info"><span class="tag">KOSZULKI • BASIC</span><h3>Basic T-shirt</h3><p>Prosta koszulka do codziennych zestawów.</p><a href="https://www.nike.com/pl/" target="_blank">SZUKAJ W NIKE ↗</a></div>
+</article>
+
+<article class="card" data-category="pants" data-name="spodnie dresowe joggers">
+<img src="https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=700&q=80" alt="Spodnie">
+<div class="info"><span class="tag">SPODNIE • JOGGERS</span><h3>Spodnie dresowe</h3><p>Wygodny wybór na co dzień.</p><a href="https://www.adidas.pl/" target="_blank">SZUKAJ W ADIDAS ↗</a></div>
+</article>
+
+<article class="card" data-category="accessories" data-name="czapka dodatki">
+<img src="https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=700&q=80" alt="Czapka">
+<div class="info"><span class="tag">DODATKI • CZAPKI</span><h3>Czapka z daszkiem</h3><p>Dodatek do sportowego outfitu.</p><a href="https://www.nike.com/pl/" target="_blank">SZUKAJ W NIKE ↗</a></div>
+</article>
+
+<article class="card" data-category="accessories" data-name="torba plecak dodatki">
+<img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=700&q=80" alt="Plecak">
+<div class="info"><span class="tag">DODATKI • PLECAKI</span><h3>Plecak streetwear</h3><p>Praktyczny dodatek do miejskiego stylu.</p><a href="https://www.adidas.pl/" target="_blank">SZUKAJ W ADIDAS ↗</a></div>
+</article>
+
+</div>
+<p id="empty" style="display:none;color:#aaa;margin-top:25px">Nie znaleziono produktów. Spróbuj innej nazwy.</p>
+</section>
+
+<section class="banner">
+<div>
+<h2>YOUR STYLE. YOUR RULES.</h2>
+<p>Znajdź inspirację i odkrywaj nowe modele.</p>
+</div>
+<a class="btn" href="#produkty">PRZEGLĄDAJ →</a>
+</section>
+
+<footer id="onas">
+<strong>DRIP FINDER.</strong>
+<p>Twój przewodnik po sneakersach i streetwearze.</p>
+<p>DRIP FINDER jest niezależnym portalem zakupowym i nie jest oficjalnie powiązany z wymienionymi markami. Nazwy i znaki towarowe należą do ich właścicieli.</p>
+<p>Zdjęcia mają charakter poglądowy. Produkty, ceny i dostępność sprawdzaj w sklepach.</p>
 <p>© 2026 DRIP FINDER</p>
 </footer>
 
 <script>
-function filterProducts(){
-const query=document.getElementById('search').value.toLowerCase();
-let visible=0;
-document.querySelectorAll('#products .card').forEach(card=>{
-const match=card.innerText.toLowerCase().includes(query);
-card.style.display=match?'':'none';
-if(match)visible++;
-});
-document.getElementById('empty').style.display=visible?'none':'block';
-}
-</script>
+const search = document.getElementById('search');
+const cards = [...document.querySelectorAll('.card')];
+const cats = [...document.querySelectorAll('.cat')];
+const empty = document.getElementById('empty');
+let active = 'all';
 
+function filterProducts(){
+ const term = search.value.toLowerCase().trim();
+ let count = 0;
+ cards.forEach(card=>{
+  const matchesCategory = active === 'all' || card.dataset.category === active;
+  const matchesSearch = card.dataset.name.toLowerCase().includes(term);
+  const show = matchesCategory && matchesSearch;
+  card.style.display = show ? '' : 'none';
+  if(show) count++;
+ });
+ empty.style.display = count ? 'none' : 'block';
+}
+search.addEventListener('input',filterProducts);
+cats.forEach(cat=>{
+ cat.addEventListener('click',()=>{
+  cats.forEach(c=>c.classList.remove('active'));
+  cat.classList.add('active');
+  active = cat.dataset.filter;
+  filterProducts();
+ });
+});
+</script>
 </body>
 </html>
