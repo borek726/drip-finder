@@ -4,41 +4,55 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DRIP FINDER | Sneakers</title>
+<title>DRIP FINDER — Sneakers & Streetwear</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#090909;color:#fff;font-family:Arial,sans-serif}
-header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;border-bottom:1px solid #292929}
+header{padding:22px 6%;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;border-bottom:1px solid #292929}
 .logo{font-size:27px;font-weight:900;letter-spacing:2px}
-.logo span{color:#999}
+.logo span{color:#888}
 nav{display:flex;gap:18px;flex-wrap:wrap}
 nav a{color:#ddd;text-decoration:none;font-size:12px;font-weight:bold}
-.hero{padding:65px 7%;background:linear-gradient(110deg,#111,#292929)}
-.hero p{color:#aaa;letter-spacing:3px;font-size:12px}
-.hero h1{font-size:clamp(42px,8vw,75px);margin:16px 0;font-weight:900}
+nav a:hover{color:#888}
+.hero{padding:75px 7%;background:linear-gradient(110deg,#111,#292929)}
+.hero small{color:#aaa;letter-spacing:4px}
+.hero h1{font-size:clamp(42px,8vw,82px);margin:18px 0;font-weight:900;line-height:1}
 .hero h1 span{color:#888}
-.section{padding:45px 7%}
+.hero p{color:#aaa;line-height:1.7}
+.section{padding:50px 7%}
 .section h2{font-size:27px;margin-bottom:12px}
-.sub{color:#888;font-size:13px;margin-bottom:25px;line-height:1.6}
-.search{width:100%;padding:15px;background:#171717;color:white;border:1px solid #444;border-radius:5px;margin-bottom:25px;font-size:15px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
-.card{background:#151515;border:1px solid #303030;border-radius:7px;overflow:hidden}
-.visual{height:175px;background:linear-gradient(145deg,#292929,#101010);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px}
-.visual strong{font-size:27px;letter-spacing:3px}
-.visual span{font-size:11px;color:#999;letter-spacing:2px}
+.sub{color:#888;font-size:13px;line-height:1.6;margin-bottom:24px}
+.search{width:100%;padding:16px;background:#171717;border:1px solid #444;color:white;border-radius:5px;margin-bottom:25px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:17px}
+.card{background:#151515;border:1px solid #303030;border-radius:7px;overflow:hidden;transition:.2s}
+.card:hover{transform:translateY(-4px);border-color:#777}
+.photo{height:185px;background:linear-gradient(145deg,#292929,#101010);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px}
+.shoe{font-size:65px}
+.photo strong{font-size:12px;letter-spacing:3px;color:#aaa}
 .info{padding:17px}
 .brand{font-size:10px;color:#999;letter-spacing:2px}
 .info h3{font-size:17px;margin:9px 0}
-.price{font-size:20px;font-weight:bold;margin:13px 0 5px}
-.note{font-size:11px;color:#888;line-height:1.5;margin-bottom:14px}
+.price{font-size:13px;color:#aaa;margin:12px 0 17px}
 .btn{display:block;text-align:center;padding:13px;background:#fff;color:#000;text-decoration:none;font-size:12px;font-weight:bold;border-radius:3px}
 .btn:hover{background:#ccc}
-.disclaimer{margin:0 7% 45px;padding:22px;background:#171717;border:1px solid #333;color:#aaa;font-size:12px;line-height:1.7}
+.empty{display:none;color:#aaa;padding:25px;text-align:center}
+.notice{margin:0 7% 45px;padding:22px;background:#171717;border:1px solid #333;color:#aaa;font-size:12px;line-height:1.8}
 footer{padding:30px 7%;border-top:1px solid #292929;color:#777;font-size:12px;line-height:2}
-@media(max-width:600px){header{padding:20px 5%}.hero{padding:55px 6%}.section{padding:35px 6%}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.visual{height:130px}.visual strong{font-size:20px}.info{padding:12px}.info h3{font-size:14px}.price{font-size:17px}}
+@media(max-width:600px){
+header{padding:20px 5%}
+nav{gap:12px}
+.hero{padding:55px 6%}
+.section{padding:35px 6%}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.photo{height:130px}
+.shoe{font-size:48px}
+.info{padding:12px}
+.info h3{font-size:14px}
+}
 </style>
 </head>
 <body>
+
 <header>
 <div class="logo">DRIP<span>FINDER.</span></div>
 <nav>
@@ -49,110 +63,113 @@ footer{padding:30px 7%;border-top:1px solid #292929;color:#777;font-size:12px;li
 </header>
 
 <section class="hero">
-<p>DRIP FINDER SELECTS</p>
-<h1>FIND YOUR<br><span>NEXT SNEAKERS.</span></h1>
-<p>Najciekawsze modele streetwear w jednym miejscu.</p>
+<small>DRIP FINDER SELECTS</small>
+<h1>FIND YOUR<br><span>NEXT FIT.</span></h1>
+<p>Odkrywaj sneakersy, streetwear i dodatki.<br>Znajdź swój styl w jednym miejscu.</p>
 </section>
 
 <section class="section" id="katalog">
-<h2>POPULARNE SNEAKERSY</h2>
-<p class="sub">Wybrane modele sześciu popularnych marek. Ceny orientacyjne — sprawdź aktualną ofertę i dostępność rozmiaru w sklepie.</p>
-<input class="search" id="search" type="search" placeholder="Szukaj modelu lub marki..." oninput="filterProducts()">
+<h2>WYBIERZ SWOJE SNEAKERSY</h2>
+<p class="sub">Wyselekcjonowane modele popularnych marek.</p>
+
+<input class="search" id="search" type="search"
+placeholder="Szukaj marki lub modelu..."
+oninput="filterProducts()">
 
 <div class="grid" id="products">
 
 <div class="card">
-<div class="visual"><strong>NIKE</strong><span>SPORTWEAR</span></div>
+<div class="photo"><div class="shoe">👟</div><strong>NIKE</strong></div>
 <div class="info">
 <div class="brand">NIKE</div>
 <h3>P-6000</h3>
-<div class="price">od 400 zł</div>
-<div class="note">Przykładowa oferta Foot Locker. Cena zależy od koloru i rozmiaru.</div>
-<a class="btn" href="https://www.footlocker.pl/category/men/shoes.html" target="_blank" rel="noopener">SPRAWDŹ OFERTĘ</a>
+<div class="price">Sprawdź aktualną cenę w sklepie</div>
+<a class="btn" href="https://www.nike.com/pl/t/buty-nike-p-6000-CVTvTry5/CD6404-028" target="_blank" rel="noopener">ZOBACZ MODEL</a>
 </div>
 </div>
 
 <div class="card">
-<div class="visual"><strong>ADIDAS</strong><span>ORIGINALS</span></div>
+<div class="photo"><div class="shoe">👟</div><strong>ADIDAS ORIGINALS</strong></div>
 <div class="info">
 <div class="brand">ADIDAS</div>
 <h3>Campus 00s</h3>
-<div class="price">od 549 zł</div>
-<div class="note">Przykładowa oferta Foot Locker. Sprawdź dostępne warianty.</div>
-<a class="btn" href="https://www.footlocker.pl/category/men/shoes.html" target="_blank" rel="noopener">SPRAWDŹ OFERTĘ</a>
+<div class="price">Sprawdź aktualną cenę w sklepie</div>
+<a class="btn" href="https://www.footlocker.pl/en/product/model/adidas-campus-00s/159087.html" target="_blank" rel="noopener">ZOBACZ MODEL</a>
 </div>
 </div>
 
 <div class="card">
-<div class="visual"><strong>NEW BALANCE</strong><span>RUNNING & LIFESTYLE</span></div>
+<div class="photo"><div class="shoe">👟</div><strong>NEW BALANCE</strong></div>
 <div class="info">
 <div class="brand">NEW BALANCE</div>
 <h3>9060</h3>
-<div class="price">od 545 zł</div>
-<div class="note">Przykładowa cena promocyjna Foot Locker. Oferta może się zmienić.</div>
-<a class="btn" href="https://www.footlocker.pl/category/men/shoes.html" target="_blank" rel="noopener">SPRAWDŹ OFERTĘ</a>
+<div class="price">Sprawdź aktualną cenę w sklepie</div>
+<a class="btn" href="https://newbalance.pl/buty_unisex_new_balance_u9060blk_czarne" target="_blank" rel="noopener">ZOBACZ MODEL</a>
 </div>
 </div>
 
 <div class="card">
-<div class="visual"><strong>JORDAN</strong><span>FLIGHT</span></div>
+<div class="photo"><div class="shoe">👟</div><strong>JORDAN</strong></div>
 <div class="info">
 <div class="brand">JORDAN</div>
 <h3>Air Jordan 1 Mid</h3>
-<div class="price">od 460 zł</div>
-<div class="note">Przykładowa cena promocyjna Foot Locker. Dostępność zależy od wariantu.</div>
-<a class="btn" href="https://www.footlocker.pl/category/men/shoes.html" target="_blank" rel="noopener">SPRAWDŹ OFERTĘ</a>
+<div class="price">Sprawdź aktualną cenę w sklepie</div>
+<a class="btn" href="https://www.footlocker.pl/en/product/~/314110086304.html" target="_blank" rel="noopener">ZOBACZ MODEL</a>
 </div>
 </div>
 
 <div class="card">
-<div class="visual"><strong>PUMA</strong><span>FOREVER FASTER</span></div>
+<div class="photo"><div class="shoe">👟</div><strong>PUMA</strong></div>
 <div class="info">
 <div class="brand">PUMA</div>
 <h3>Speedcat OG</h3>
-<div class="price">od 339 zł</div>
-<div class="note">Przykładowa oferta internetowa. Sprawdź kolor i dostępne rozmiary.</div>
-<a class="btn" href="https://eu.puma.com/pl/pl" target="_blank" rel="noopener">SPRAWDŹ OFERTĘ</a>
+<div class="price">Sprawdź aktualną cenę w sklepie</div>
+<a class="btn" href="https://eu.puma.com/pl/pl/pd/sneakersy-unisex-speedcat-og/398846" target="_blank" rel="noopener">ZOBACZ MODEL</a>
 </div>
 </div>
 
 <div class="card">
-<div class="visual"><strong>ASICS</strong><span>SOUND MIND SOUND BODY</span></div>
+<div class="photo"><div class="shoe">👟</div><strong>ASICS</strong></div>
 <div class="info">
 <div class="brand">ASICS</div>
 <h3>GEL-1130</h3>
-<div class="price">od 469 zł</div>
-<div class="note">Przykładowa oferta Foot Locker. Cena może zależeć od rozmiaru.</div>
-<a class="btn" href="https://www.footlocker.pl/category/men/shoes.html" target="_blank" rel="noopener">SPRAWDŹ OFERTĘ</a>
+<div class="price">Sprawdź aktualną cenę w sklepie</div>
+<a class="btn" href="https://www.asics.com/pl/pl-pl/gel-1130/p/1201B020-100.html" target="_blank" rel="noopener">ZOBACZ MODEL</a>
 </div>
 </div>
 
 </div>
+<p class="empty" id="empty">Nie znaleziono produktów.</p>
 </section>
 
 <section class="section" id="marki">
-<h2>WYBIERZ SWOJĄ MARKĘ</h2>
-<div class="sub">Nike · Adidas · New Balance · Jordan · Puma · ASICS</div>
+<h2>NASZE MARKI</h2>
+<p class="sub">NIKE · ADIDAS · NEW BALANCE · JORDAN · PUMA · ASICS</p>
 </section>
 
-<div class="disclaimer" id="info">
-<strong>INFORMACJA</strong><br>
-DRIP FINDER jest niezależnym portalem zakupowym i nie jest oficjalnie powiązany z wymienionymi markami. Nazwy i znaki towarowe należą do ich właścicieli. Ceny mają charakter orientacyjny. Przed zakupem sprawdź aktualną cenę i dostępność w sklepie.
+<div class="notice" id="info">
+<strong>O DRIP FINDER</strong><br>
+DRIP FINDER jest niezależnym portalem zakupowym i nie jest oficjalnie powiązany z wymienionymi markami. Nazwy i znaki towarowe należą do ich właścicieli. Ceny oraz dostępność należy sprawdzić bezpośrednio w sklepie.
 </div>
 
 <footer>
 <div class="logo">DRIP<span>FINDER.</span></div>
-<p>SNEAKERS • STREETWEAR • STYLE</p>
+<p>SNEAKERS · STREETWEAR · STYLE</p>
 <p>© 2026 DRIP FINDER</p>
 </footer>
 
 <script>
 function filterProducts(){
-const q=document.getElementById('search').value.toLowerCase();
+const query=document.getElementById('search').value.toLowerCase();
+let visible=0;
 document.querySelectorAll('#products .card').forEach(card=>{
-card.style.display=card.innerText.toLowerCase().includes(q)?'':'none';
+const match=card.innerText.toLowerCase().includes(query);
+card.style.display=match?'':'none';
+if(match)visible++;
 });
+document.getElementById('empty').style.display=visible?'none':'block';
 }
 </script>
+
 </body>
 </html>
