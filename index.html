@@ -115,6 +115,17 @@ ODKRYJ PRODUKTY →
 <option value="44">44</option>
 <option value="45">45</option>
 </select>
+ <select id="colorFilter" onchange="renderProducts()">
+<option value="all">Wszystkie kolory</option>
+<option value="Czarny">Czarny</option>
+<option value="Biały">Biały</option>
+<option value="Szary">Szary</option>
+<option value="Beżowy">Beżowy</option>
+<option value="Granatowy">Granatowy</option>
+<option value="Niebieski">Niebieski</option>
+<option value="Czerwony">Czerwony</option>
+<option value="Zielony">Zielony</option>
+</select>
  
 <select id="sort" onchange="renderProducts()">
 <option value="default">Sortowanie: polecane</option>
@@ -552,7 +563,27 @@ p.category==="Buty"
 );
 
 const matchesSize=selectedSize==="all" || productSizes.includes(selectedSize);
-return matchesCategory && matchesSearch && matchesPrice && matchesFavorite && matchesBrand && matchesSize;
+ const selectedColor=document.getElementById("colorFilter").value;
+
+const productText=(p.name+" "+p.url+" "+(p.color||"")).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+
+const colorRules={
+"Czarny":["czarn","black"],
+"Biały":["bial","white"],
+"Szary":["szar","grey","gray"],
+"Beżowy":["bez","beige"],
+"Granatowy":["granat","navy"],
+"Niebieski":["niebies","blue"],
+"Czerwony":["czerw","red"],
+"Zielony":["zielon","green"]
+};
+
+const detectedColor=p.color || Object.keys(colorRules).find(color=>
+colorRules[color].some(word=>productText.includes(word))
+);
+
+const matchesColor=selectedColor==="all" || detectedColor===selectedColor;
+return matchesCategory && matchesSearch && matchesPrice && matchesFavorite && matchesBrand && matchesSize && matchesColor;
 });
 
 if(sort==="low") filtered.sort((a,b)=>a.price-b.price);
