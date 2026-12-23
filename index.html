@@ -28,6 +28,14 @@ background:#b4ff39;color:#090909;border-color:#b4ff39}
 .controls{padding:10px 6% 25px;display:flex;gap:12px;flex-wrap:wrap}
 .controls input,.controls select{background:#191919;color:white;
 border:1px solid #333;padding:14px;min-width:180px;flex:1}
+ #favoritesButton{
+background:#b4ff39;
+color:#090909;
+border:0;
+padding:14px 20px;
+font-weight:bold;
+cursor:pointer;
+}
 .section-title{padding:20px 6%;font-size:25px;font-weight:800}
 .products{padding:10px 6% 60px;display:grid;
 grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
@@ -90,11 +98,24 @@ ODKRYJ PRODUKTY →
 
 <div class="controls">
 <input id="search" type="search" placeholder="Szukaj produktu, marki..." oninput="renderProducts()">
+
 <select id="sort" onchange="renderProducts()">
 <option value="default">Sortowanie: polecane</option>
 <option value="low">Cena: od najniższej</option>
 <option value="high">Cena: od najwyższej</option>
 </select>
+
+<select id="maxPrice" onchange="renderProducts()">
+<option value="99999">Każda cena</option>
+<option value="100">Do 100 zł</option>
+<option value="200">Do 200 zł</option>
+<option value="300">Do 300 zł</option>
+<option value="500">Do 500 zł</option>
+</select>
+
+<button id="favoritesButton" onclick="toggleFavorites()">
+❤️ Ulubione
+</button>
 </div>
 
 <h2 class="section-title" id="produkty">ODKRYJ PRODUKTY</h2>
@@ -457,6 +478,26 @@ url:"https://jdsports.pl/damskie/akcesoria/skarpetki/nike-skarpety-3ppk-value-co
 }
 ); 
   let currentCategory="Wszystko";
+let showFavorites=false;
+
+let favorites=JSON.parse(localStorage.getItem("dripFavorites")||"[]");
+
+function toggleFavorites(){
+showFavorites=!showFavorites;
+document.getElementById("favoritesButton").textContent=
+showFavorites?"❤️ Pokaż wszystkie":"❤️ Ulubione";
+renderProducts();
+}
+
+function toggleFavorite(name){
+if(favorites.includes(name)){
+favorites=favorites.filter(x=>x!==name);
+}else{
+favorites.push(name);
+}
+localStorage.setItem("dripFavorites",JSON.stringify(favorites));
+renderProducts();
+}
 
 function filterCategory(category,button){
 currentCategory=category;
@@ -475,7 +516,9 @@ const matchesCategory=currentCategory==="Wszystko" ||
 p.category===currentCategory;
 const matchesSearch=(p.name+" "+p.brand+" "+p.category)
 .toLowerCase().includes(search);
-return matchesCategory && matchesSearch;
+const matchesPrice=p.price<=Number(document.getElementById("maxPrice").value);
+const matchesFavorite=!showFavorites || favorites.includes(p.name);
+return matchesCategory && matchesSearch && matchesPrice && matchesFavorite;
 });
 
 if(sort==="low") filtered.sort((a,b)=>a.price-b.price);
@@ -494,6 +537,10 @@ grid.innerHTML=filtered.map(p=>`
 onerror="this.style.display='none'">
 <div class="product-info">
 <div class="tag">${p.brand} • ${p.category}</div>
+<button onclick="toggleFavorite('${p.name.replace(/'/g,"\\'")}')"
+style="background:none;border:0;color:white;font-size:20px;cursor:pointer">
+${favorites.includes(p.name)?"❤️":"♡"}
+</button>
 <h3>${p.name}</h3>
 <div class="price">${p.price.toFixed(2).replace(".",",")} zł</div>
 <div class="store">Sprawdź produkt w sklepie</div>
