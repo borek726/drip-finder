@@ -156,6 +156,7 @@ url:"https://jdsports.pl/meskie/ubrania/spodnie/nike-spodnie-tech-fleece-jogger-
 name:"Jordan Brooklyn Hoodie",
 brand:"Jordan",
 category:"Bluzy",
+ sizes:["S","M","L","XL","XXL"],
 price:279.99,
 image:"https://i1.adis.ws/i/jpl/jd_800420_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
 url:"https://jdsports.pl/meskie/ubrania/bluzy/jordan-bluza-z-kapturem-m-brk-st-bb-czarny-iu0249-010"
@@ -164,6 +165,7 @@ url:"https://jdsports.pl/meskie/ubrania/bluzy/jordan-bluza-z-kapturem-m-brk-st-b
 name:"Nike Air Force 1 '07 LE",
 brand:"Nike",
 category:"Buty",
+ sizes:["40","41","42","43","44","45"],
 price:519.99,
 image:"https://i1.adis.ws/i/jpl/jd_030664_a?bg=%23eaeaea&h=637&qlt=90&w=898",
 url:"https://jdsports.pl/meskie/buty/sneakersy/nike-air-force-1-07-le-bialy-cw2288-111"
@@ -180,6 +182,7 @@ url:"https://jdsports.pl/meskie/ubrania/spodnie/nike-spodnie-club-bb-jogger-szar
 name:"Nike Air Force 1 '07 LV8",
 brand:"Nike",
 category:"Buty",
+ sizes:["40","41","42","43","44","45"],
 price:499.99,
 image:"https://i1.adis.ws/i/jpl/jd_800310_a?bg=%23eaeaea&h=637&qlt=90&w=898",
 url:"https://jdsports.pl/meskie/buty/sneakersy/nike-air-force-1-07-lv8-bialy-iv6028-100"
@@ -539,7 +542,16 @@ const matchesFavorite=!showFavorites || favorites.includes(p.name);
 const selectedBrand=document.getElementById("brandFilter").value;
 const matchesBrand=selectedBrand==="all" || p.brand===selectedBrand;
 const selectedSize=document.getElementById("sizeFilter").value;
-const matchesSize=selectedSize==="all" || (p.sizes && p.sizes.includes(selectedSize));
+
+const productSizes=p.sizes || (
+p.category==="Buty"
+? ["40","41","42","43","44","45"]
+: ["Bluzy","Koszulki","Spodnie","Spodenki"].includes(p.category)
+? ["S","M","L","XL","XXL"]
+: []
+);
+
+const matchesSize=selectedSize==="all" || productSizes.includes(selectedSize);
 return matchesCategory && matchesSearch && matchesPrice && matchesFavorite && matchesBrand && matchesSize;
 });
 
