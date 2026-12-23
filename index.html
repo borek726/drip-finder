@@ -509,8 +509,112 @@ brand:"Nike",category:"Akcesoria",price:64.99,
 image:"https://i1.adis.ws/i/jpl/jd_SX4508101_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
 url:"https://jdsports.pl/damskie/akcesoria/skarpetki/nike-skarpety-3ppk-value-cotton-crew-bialy-sx4508-101"
 }
-); 
-  let currentCategory="Wszystko";
+);
+ products.push(
+{
+name:"Nike Air Force 1 '07 LV8 Black",
+brand:"Nike",
+category:"Buty",
+price:399.99,
+oldPrice:459.99,
+sizes:["41","42","42.5","43","44","44.5","45","45.5","46"],
+image:"https://i1.adis.ws/i/jpl/jd_791403_a?bg=%23eaeaea&h=637&qlt=90&w=898",
+url:"https://jdsports.pl/meskie/buty/sneakersy/nike-air-force-1-07-lv8-czarny-ir1475-010"
+}
+);
+products.push(
+{
+name:"Reebok Otis Hoodie Black",
+brand:"Reebok",
+category:"Bluzy",
+price:169.99,
+oldPrice:249.99,
+sizes:["S","M","L","XL"],
+image:"https://i1.adis.ws/i/jpl/jd_RK25095MGM100003M_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+url:"https://jdsports.pl/meskie/ubrania/bluzy/reebok-bluza-z-kapturem-otis-czarny-rk25095mgm100003"
+}
+);
+ 
+products.push(
+{
+name:"Adidas Adilenium 6 Denim Black",
+brand:"Adidas",
+category:"Spodnie",
+sizes:["30/32","32/32","34/32","36/32"],
+price:359.99,
+oldPrice:479.99,
+image:"https://i1.adis.ws/i/jpl/jd_LH6074M_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+url:"https://jdsports.pl/meskie/ubrania/jeansy/adidas-spodnie-adilenium-6-denim-czarny-lh6074"
+},
+{
+name:"Adidas CS BD Hoodie Grey",
+brand:"Adidas",
+category:"Bluzy",
+sizes:["S","M","L","XL"],
+price:239.99,
+oldPrice:299.99,
+image:"https://i1.adis.ws/i/jpl/jd_810816_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+url:"https://jdsports.pl/meskie/ubrania/bluzy/adidas-bluza-z-kapturem-cs-bd-hd-szary-lh2943"
+},
+{
+name:"Adidas Trefoil Essentials Hoodie Black",
+brand:"Adidas",
+category:"Bluzy",
+sizes:["S","M","L","XL"],
+price:199.99,
+oldPrice:259.99,
+image:"https://i1.adis.ws/i/jpl/jd_KU8137M_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+url:"https://jdsports.pl/meskie/ubrania/bluzy/adidas-bluza-z-kapturem-trefoil-essentials-mel-ls-czarny-ku8137"
+},
+{
+name:"Supply & Demand Shiner Jacket Black",
+brand:"Supply & Demand",
+category:"Kurtki",
+sizes:["S","M","L","XL","XXL"],
+price:359.99,
+oldPrice:479.99,
+image:"https://i1.adis.ws/i/jpl/jd_768126_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+url:"https://jdsports.pl/meskie/ubrania/kurtki/supply-demand-kurtka-shiner-wjacket-czarny-suptm17859007"
+},
+{
+name:"Nike NSW SF T-Shirt Brown",
+brand:"Nike",
+category:"Koszulki",
+price:109.99,
+oldPrice:139.99,
+image:"https://i1.adis.ws/i/jpl/jd_IV5628237M_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+url:"https://jdsports.pl/meskie/ubrania/t-shirty/nike-t-shirt-m-nsw-sf-ss-brazowy-iv5628-237"
+},
+{
+name:"Adidas Trefoil Essentials Baggy Pants",
+brand:"Adidas",
+category:"Spodnie",
+price:189.99,
+oldPrice:279.99,
+image:"https://i1.adis.ws/i/jpl/jd_KU8131M_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+url:"https://jdsports.pl/meskie/ubrania/spodnie/adidas-spodnie-trefoil-essentials-mel-baggy-open-czarny-ku8131"
+},
+{
+name:"Jordan Jumpman T-Shirt Black",
+brand:"Jordan",
+category:"Koszulki",
+price:109.99,
+oldPrice:129.99,
+image:"https://i1.adis.ws/i/jpl/jd_IF5566010M_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+url:"https://jdsports.pl/meskie/ubrania/t-shirty/jordan-t-shirt-jumpman-czarny-if5566-010"
+},
+{
+name:"Adidas Trefoil Essentials Hoodie Blue",
+brand:"Adidas",
+category:"Bluzy",
+price:199.99,
+oldPrice:259.99,
+image:"https://i1.adis.ws/i/jpl/jd_KW4423M_a?bg=%23eaeaea&h=1003&qlt=90&w=785",
+url:"https://jdsports.pl/meskie/ubrania/bluzy/adidas-bluza-z-kapturem-trefoil-essentials-mel-ls-niebieski-kw4423"
+}
+);
+
+ let currentCategory="Wszystko";
 let showFavorites=false;
 
 let favorites=JSON.parse(localStorage.getItem("dripFavorites")||"[]");
